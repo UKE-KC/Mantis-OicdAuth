@@ -1,0 +1,8 @@
+<?php
+
+$s_plugin_MantisOpenID_title = 'Mantis OpenID Connect';
+$s_plugin_MantisOpenID_save = 'Speichern';
+$s_plugin_MantisOpenID_login_button_default = 'Anmelden';
+$s_plugin_MantisOpenID_seperator_text = 'ODER';
+$s_plugin_MantisOpenID_user_not_available = 'Es gibt kein Konto, das mit diesen Benutzerdaten verbunden ist. Bitte wenden Sie sich an einen <a href="mailto:%1$s" title="Den Webmaster per E-Mail kontaktieren.">Administrator</a>.';
+// .
