@@ -98,7 +98,7 @@ class OidcAuthPlugin extends MantisPlugin {
       return '
         <meta name="OidcAuth_next_url" content="' . $nextUrl . '" />
         <meta name="OidcAuth_hide_login_form" content="' .
-          plugin_config_get(self::CONF_HIDE_LOGIN_FORM) . '" />
+          (plugin_config_get(self::CONF_HIDE_LOGIN_FORM)? 'true' : '') . '" />
         <meta name="OidcAuth_separator_text" content="' .
           plugin_lang_get('separator') . '" />
         <meta name="OidcAuth_login_button_text" content="' .
