@@ -26,11 +26,11 @@ OidcAuthPlugin::step('user_session', function () {
   }
 
   // create session
-  user_increment_login_count($t_user_id);
-  user_reset_failed_login_count_to_zero($t_user_id);
-  user_reset_lost_password_in_progress_count_to_zero($t_user_id);
-  auth_set_cookies($t_user_id, false);
-  auth_set_tokens($t_user_id);
+  user_increment_login_count($userID);
+  user_reset_failed_login_count_to_zero($userID);
+  user_reset_lost_password_in_progress_count_to_zero($userID);
+  auth_set_cookies($userID, false);
+  auth_set_tokens($userID);
 
   // where to now?
   if (!empty($t_stash) && isset($t_stash['return'])) {
