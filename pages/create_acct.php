@@ -1,8 +1,18 @@
 <?php
 OidcAuthPlugin::step('create_acct', function () {
-  $userInfo = json_decode($_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? '');
+  $userJson = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? '';
+  if (empty($userJson)) {
+    throw new Exception('UserInfo got lost.');
+  }
+  $userInfo = json_decode($userJson);
 
   if (false === user_get_id_by_name($userInfo->sub)) {
+    if (empty($userInfo->sub ?? '')) {
+      throw new Exception ('Lost sub in user info: ' . $userJson);
+    }
+    if (empty($userInfo->email ?? '')) {
+      throw new Exception ('No email address in user info: ' . $userJson);
+    }
     if (!user_is_name_valid($userInfo->sub)) {
       throw new Exception('Account creation failed: user name invalid.');
     }
@@ -10,7 +20,7 @@ OidcAuthPlugin::step('create_acct', function () {
       throw new Exception('Account creation failed: user name is not unique.');
     }
     if (!email_is_valid($userInfo->email)) {
-      throw new Exception('Account creation failed: email invalid.');
+      throw new Exception('Account creation failed: email invalid: ' . $userInfo->email);
     }
     user_create(
       $userInfo->sub,  // username

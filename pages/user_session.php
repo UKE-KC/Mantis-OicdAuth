@@ -4,12 +4,16 @@ OidcAuthPlugin::step('user_session', function () {
   $t_stash = $_SESSION[OidcAuthPlugin::SESSION_STASH] ?? array();
 
   // userInfo: read and remove session variable
-  $userInfo = json_decode($_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? '');
+  $userJson = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? '';
+  if (empty($userJson)) {
+    throw new Exception('UserInfo got lost.');
+  }
+  $userInfo = json_decode($userJson);
   unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
   // check user
-  if (false === $userInfo->sub) {
-    throw new Exception ('Lost user info.');
+  if (empty($userInfo->sub ?? '')) {
+    throw new Exception ('Lost sub in user info: ' . $userJson);
   }
   $userID = user_get_id_by_name($userInfo->sub);
   if (false === $userID) {
