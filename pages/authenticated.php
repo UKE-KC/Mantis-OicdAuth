@@ -15,7 +15,7 @@ OidcAuthPlugin::step('authenticated', function () {
     $t_next = OidcAuthPlugin::PAGE_CREATE_ACCT;
   } else {
     $userInfo = (object)[];
-    $userInfo->user = $t_data->username);
+    $userInfo->user = $t_data->username;
     $t_next = OidcAuthPlugin::PAGE_USER_SESS;
   }
 
