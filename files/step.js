@@ -58,6 +58,6 @@ document.addEventListener('DOMContentLoaded', function () {
   step(url).catch(function (err) {
     status.textContent = 'Error: ' + err.message +
       (err.file ? ' (' + err.file + ': ' + err.line + ')' : '');
-    document.getElementById('hint').style.display = 'flex';
+    document.getElementById('hint').style.display = 'inline';
   });
 });
