@@ -115,6 +115,7 @@ class OidcAuthPlugin extends MantisPlugin {
     $client->providerConfigParam(self::$oidc_config);
     $client->setTokenEndpointAuthMethodsSupported([plugin_config_get(self::CONF_AUTH_METHOD)]);
     $client->setRedirectUrl(config_get('path') . plugin_page(self::PAGE_AUTHED, true));
+    $client->addScope(['profile', 'email']);
     $client->authenticate();
     return $client;
   }
