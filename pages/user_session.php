@@ -4,20 +4,19 @@ OidcAuthPlugin::step('user_session', function () {
   $t_stash = $_SESSION[OidcAuthPlugin::SESSION_STASH] ?? array();
 
   // userInfo: read and remove session variable
-  $userJson = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? '';
-  if (empty($userJson)) {
+  $userInfo = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? null;
+  if (!$userInfo) {
     throw new Exception('UserInfo got lost.');
   }
-  $userInfo = json_decode($userJson);
   unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
   // check user
-  if (empty($userInfo->user ?? '')) {
-    throw new Exception ('Lost sub in user info: ' . $userJson);
+  if (!($userInfo->user ?? null)) {
+    throw new Exception ('Lost user in user info.');
   }
-  $userID = user_get_id_by_name($userInfo->sub);
+  $userID = user_get_id_by_name($userInfo->user);
   if (false === $userID) {
-    throw new Exception(sprintf(plugin_lang('no_such_user'), $userInfo->sub));
+    throw new Exception(sprintf(plugin_lang('no_such_user'), $userInfo->user));
   }
   if (!user_is_enabled($userID)) {
       throw new Exception('Mantis account is disabled.');
