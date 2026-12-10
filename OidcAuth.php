@@ -165,12 +165,14 @@ class OidcAuthPlugin extends MantisPlugin {
         <script src="<?php echo plugin_file('step.js'); ?>"></script>
       </head>
       <body class="plugin_OidcAuth_step">
-        <div id="status" data-url="<?php echo $url; ?>">
-          <?php echo $message; ?>
-        </div><br />
-        <div id="hint"><?php
-          echo sprintf(plugin_lang_get('contact_admin'), config_get('webmaster_email'));
-        ?></div>
+        <div style="display:block">
+          <div id="status" data-url="<?php echo $url; ?>">
+            <?php echo $message; ?>
+          </div>
+          <div id="hint"><?php
+            echo sprintf(plugin_lang_get('contact_admin'), config_get('webmaster_email'));
+          ?></div>
+        </div>
       </body>
     </html>
 <?php
