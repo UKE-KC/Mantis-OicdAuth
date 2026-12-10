@@ -12,7 +12,7 @@ OidcAuthPlugin::step('user_session', function () {
   unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
   // check user
-  if (empty($userInfo->sub ?? '')) {
+  if (empty($userInfo->user ?? '')) {
     throw new Exception ('Lost sub in user info: ' . $userJson);
   }
   $userID = user_get_id_by_name($userInfo->sub);

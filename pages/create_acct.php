@@ -1,11 +1,9 @@
 <?php
 OidcAuthPlugin::step('create_acct', function () {
-  $userJson = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? '';
-  if (empty($userJson)) {
+  $userInfo = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? null;
+  if (null === $userInfo) {
     throw new Exception('UserInfo got lost.');
   }
-  $userInfo = json_decode($userJson);
-
   if (false === user_get_id_by_name($userInfo->sub)) {
     if (empty($userInfo->sub ?? '')) {
       throw new Exception ('Lost sub in user info: ' . $userJson);
