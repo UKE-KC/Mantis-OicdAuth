@@ -1,0 +1,7 @@
+# IDEA config files
+.idea/
+
+# files downloaded by composer
+vendor/
+
+# .

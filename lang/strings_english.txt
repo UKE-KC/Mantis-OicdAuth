@@ -1,9 +1,12 @@
 <?php
-
-$s_plugin_MantisOpenID_title = 'Mantis OpenID Connect';
-$s_plugin_MantisOpenID_save = 'SAVE';
-$s_plugin_MantisOpenID_login_button_default = 'Sign in';
-$s_plugin_MantisOpenID_seperator_text = 'OR';
-$s_plugin_MantisOpenID_user_not_available = 'Sorry, there is no account associated with the provided login data. Please contact an <a href="mailto:%1$s" title="Contact Admin.">Administrator</a>';
-
+$s_plugin_OidcAuth_authenticated = '… user is authenticated …';
+$s_plugin_OidcAuth_auth_session = 'Creating authentication session …';
+$s_plugin_OidcAuth_contact_admin = 'Please contact an <a href="mailto:%s">administrator</a>';
+$s_plugin_OidcAuth_create_acct = '… creating mantis account …';
+$s_plugin_OidcAuth_login_button = 'Log in';
+$s_plugin_OidcAuth_no_such_user = 'Sorry, there is no Mantis account associated with user %s.';
+$s_plugin_OidcAuth_save = 'SAVE';
+$s_plugin_OidcAuth_separator = 'OR';
+$s_plugin_OidcAuth_user_session = 'Setting up your session …';
+$s_plugin_OidcAuth_title = 'Mantis OIDC Authentification';
 // .
