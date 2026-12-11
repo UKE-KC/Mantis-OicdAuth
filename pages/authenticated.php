@@ -9,6 +9,9 @@ OidcAuthPlugin::step('authenticated', function (): array {
 
   // keep user information for steps that follow
   $_SESSION[OidcAuthPlugin::SESSION_USERINFO] = $userinfo;
-  return ['next' => plugin_page(OidcAuthPlugin::PAGE_USER_SESS)];
+  return [
+    'status' => plugin_lang_get('user_session'),
+    'next' => plugin_page(OidcAuthPlugin::PAGE_USER_SESS)
+  ];
 });
 // .
