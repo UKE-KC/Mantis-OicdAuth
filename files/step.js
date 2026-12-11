@@ -12,19 +12,19 @@ document.addEventListener('DOMContentLoaded', function () {
         let data = {};
         try {
           data = JSON.parse(text);
-        } catch (err) {
-          // display page if text is not JSON but a document
+        } catch (error) {
           if (/^\s*<!doctype\b/i.test(text)) {
-            data.errorHtml = text;
+            data.errorPage = text;
+            return data;
           } else {
             throw new Error(text);
           }
         }
         if (!response.ok || data.error) {
-          let e = new Error(data.error || 'Authentication failed.');
-          e.file = data.file;
-          e.line = data.line;
-          throw e;
+          let error = new Error(data.error || 'Authentication failed.');
+          error.file = data.file;
+          error.line = data.line;
+          throw error;
         }
         return data;
       });
