@@ -1,9 +1,10 @@
 <?php
-$s_plugin_OidcAuth_authenticated = '… user is authenticated …';
+$s_plugin_OidcAuth_authenticated = 'User is authenticated …';
 $s_plugin_OidcAuth_auth_session = 'Creating authentication session …';
 $s_plugin_OidcAuth_contact_admin = 'Please contact an <a href="mailto:%s">administrator</a>';
-$s_plugin_OidcAuth_create_acct = '… creating mantis account …';
+$s_plugin_OidcAuth_create_acct = 'Creating mantis account …';
 $s_plugin_OidcAuth_login_button = 'Log in';
+$s_plugin_OidcAuth_login_complete = 'Login complete.';
 $s_plugin_OidcAuth_no_such_user = 'Sorry, there is no Mantis account associated with user %s.';
 $s_plugin_OidcAuth_save = 'SAVE';
 $s_plugin_OidcAuth_separator = 'OR';

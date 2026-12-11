@@ -42,16 +42,11 @@ body.plugin_OidcAuth_step {
   color: #333;
 
   & > div {
-    display: block;
-
-    & > div {
-      display: inline;
-      background: #ffe;
-      padding: 2rem 3rem;
-      border-radius: 6px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      text-align: center;
-    }
+    background: #ffe;
+    padding: 2rem 3rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
 
     & > #hint {
       display: none;

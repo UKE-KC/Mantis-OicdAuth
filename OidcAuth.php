@@ -182,11 +182,11 @@ class OidcAuthPlugin extends MantisPlugin
       </head>
         <body class="plugin_OidcAuth_step">
           <div>
-            <div><b>Mantis Login</b></div>
-            <div id="status" data-url="<?php echo $url; ?>"><?php echo $message; ?></div>
-            <div id="hint"><?php
+            <p><b>Mantis Login</b></p>
+            <p id="status" data-url="<?php echo $url; ?>"><?php echo $message; ?></p>
+            <p id="hint"><?php
           echo sprintf(plugin_lang_get('contact_admin'), config_get('webmaster_email'));
-          ?></div>
+          ?></p>
           </div>
         </body>
       </html><?php
