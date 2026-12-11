@@ -32,25 +32,19 @@ OidcAuthPlugin::step('user_session', function (): array {
       $message = sprintf(plugin_lang('no_such_user'), $username);
       throw new Exception($message, 403);
     }
-    if (!user_is_name_valid($username)) {
-      throw new Exception('Account creation failed: user name invalid.', 403);
+    try {
+      $user_create(
+        $username,
+        auth_generate_random_password(),  // password shall never be used
+        $userinfo->email,
+        null,  // default access level
+        false,  // protected
+        true,   // enabled
+        $userinfo->name ?? '' // real name
+      );
+    } catch (Exception $exc) {
+      throw new Exception($exc->getMessage(), 500);
     }
-    if (!user_is_name_unique($username)) {
-      throw new Exception('Account creation failed: user name is not unique.', 403);
-    }
-    if (!$userinfo->email_verified && !email_is_valid($userinfo->email)) {
-      $message = 'Account creation failed: email invalid: ' . $userinfo->email;
-      throw new Exception($message, 403);
-    }
-    $user_create(
-      $username,
-      auth_generate_random_password(),  // password shall never be used
-      $userinfo->email,
-      null,  // default access level
-      false,  // protected
-      true,   // enabled
-      $userinfo->name ?? '' // real name
-    );
     $user_id = user_get_id_by_name($username);
   }
 
