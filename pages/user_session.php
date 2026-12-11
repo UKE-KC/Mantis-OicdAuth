@@ -43,7 +43,7 @@ OidcAuthPlugin::step('user_session', function (): array {
       throw new Exception($message, 403);
     }
     user_create(
-      $userinfo->user,  // username
+      $username,
       auth_generate_random_password(),  // password shall never be used
       $userinfo->email,
       null,  // default access level
