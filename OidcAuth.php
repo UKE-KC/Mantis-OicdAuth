@@ -149,51 +149,48 @@ class OidcAuthPlugin extends MantisPlugin
   public static function step(string $p_message, callable $p_handler): void
   {
     header('Cache-Control: no-store, no-cache, must-revalidate');
-    if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest') {
-      self::renderStep($p_message, config_get('path') . $_SERVER['REQUEST_URI']);
-      exit;
-    }
-
-    header('Content-Type: application/json; charset=utf-8');
-    try {
-      echo json_encode($p_handler());
-    } catch (Exception $exc) {
-      http_response_code($exc->getCode() ?? 500);
-      echo json_encode([
-        'error' => $exc->getMessage(),
-        'file' => $exc->getFile(),
-        'line' => $exc->getLine()
-      ]);
-    }
-    exit;
-  }
-
-  private static function renderStep(string $p_message, string $p_url): void
-  {
     $message = plugin_lang_get($p_message);
-    $url = htmlspecialchars($p_url, ENT_QUOTES, 'UTF-8');
-    header('Content-Type: text/html; charset=utf-8');
-    ?>
-    <!DOCTYPE html>
-    <html lang="<?php echo lang_get_current(); ?>">
-    <head>
-      <title><?php echo plugin_lang_get('title'); ?></title>
-      <link rel="stylesheet" href="<?php echo plugin_file('style.css'); ?>">
-      <script src="<?php echo plugin_file('step.js'); ?>"></script>
-    </head>
-    <body class="plugin_OidcAuth_step">
-      <div>
-        <div><b>Mantis Login</b></div>
-        <div id="status" data-url="<?php echo $url; ?>">
-          <?php echo $message; ?>
-        </div>
-        <div id="hint"><?php
-        echo sprintf(plugin_lang_get('contact_admin'), config_get('webmaster_email'));
-        ?></div>
-      </div>
-    </body>
-    </html>
-    <?php
+    if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest') {
+
+      // Ajax request: run the handler and forward its JSON response
+      $reply = ['status' => $message];
+      try {
+        $reply += $p_handler();
+      } catch (Exception $exc) {
+        http_response_code($exc->getCode() ?? 500);
+        $reply += [
+          'error' => $exc->getMessage(),
+          'file' => $exc->getFile(),
+          'line' => $exc->getLine()
+        ];
+      }
+      header('Content-Type: application/json; charset=utf-8');
+      echo json_encode($reply);
+
+    } else {
+
+      // Render handler page
+      $url = config_get('path') .
+        htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8');
+      header('Content-Type: text/html; charset=utf-8'); ?>
+      <!DOCTYPE html>
+      <html lang="<?php echo lang_get_current(); ?>">
+        <head>
+        <title><?php echo plugin_lang_get('title'); ?></title>
+        <link rel="stylesheet" href="<?php echo plugin_file('style.css'); ?>">
+        <script src="<?php echo plugin_file('step.js'); ?>"></script>
+      </head>
+        <body class="plugin_OidcAuth_step">
+          <div>
+            <div><b>Mantis Login</b></div>
+            <div id="status" data-url="<?php echo $url; ?>"><?php echo $message; ?></div>
+            <div id="hint"><?php
+          echo sprintf(plugin_lang_get('contact_admin'), config_get('webmaster_email'));
+          ?></div>
+          </div>
+        </body>
+      </html><?php
+    }
   }
 }
 // .
