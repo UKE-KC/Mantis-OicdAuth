@@ -3,12 +3,11 @@ OidcAuthPlugin::step('user_session', function (): array {
   // read stashed parameters before logging in, as a successful login may start a new session
   $t_stash = $_SESSION[OidcAuthPlugin::SESSION_STASH] ?? [];
 
-  // userinfo: read and remove session variable
+  // read userinfo session variable
   $userinfo = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? null;
   if (!$userinfo) {
     throw new Exception('User info got lost.', 500);
   }
-  unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
   // check user
   $username = $userinfo->preferred_username;
@@ -16,36 +15,20 @@ OidcAuthPlugin::step('user_session', function (): array {
     throw new Exception ('Lost username in user info.', 500);
   }
   $user_id = user_get_id_by_name($username);
-  if ($user_id) {
+  if (!$user_id) {
+    // create account for missing user
+    return [
+      'status' => plugin_lang_get('create_acct'),
+      'next' => plugin_page(OidcAuthPlugin::PAGE_CREATE_ACCT)
+    ];
+  }
 
-    // check existing user
-    if (!user_is_enabled($user_id)) {
-      throw new Exception ('User has been disabled.', 403);
-    }
-    if (!user_is_login_request_allowed($user_id) || user_is_anonymous($user_id)){
-      throw new Exception ('User may not log in.', 403);
-    }
-  } else {
-
-    // create user unless we're not allowed to
-    if (!plugin_config_get(OidcAuthPlugin::CONF_AUTO_CREATE_USERS)) {
-      $message = sprintf(plugin_lang('no_such_user'), $username);
-      throw new Exception($message, 403);
-    }
-    try {
-      user_create(
-        $username,
-        auth_generate_random_password(),  // password shall never be used
-        $userinfo->email,
-        null,  // default access level
-        false,  // protected
-        true,   // enabled
-        $userinfo->name ?? '' // real name
-      );
-    } catch (Exception $exc) {
-      throw new Exception($exc->getMessage(), 500);
-    }
-    $user_id = user_get_id_by_name($username);
+  // check existing user
+  if (!user_is_enabled($user_id)) {
+    throw new Exception ('User has been disabled.', 403);
+  }
+  if (!user_is_login_request_allowed($user_id) || user_is_anonymous($user_id)){
+    throw new Exception ('User may not log in.', 403);
   }
 
   // create session
@@ -54,6 +37,7 @@ OidcAuthPlugin::step('user_session', function (): array {
   user_reset_lost_password_in_progress_count_to_zero($user_id);
   auth_set_cookies($user_id, false);
   auth_set_tokens($user_id);
+  unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
   // where to now?
   if (!empty($t_stash) && isset($t_stash['return'])) {
