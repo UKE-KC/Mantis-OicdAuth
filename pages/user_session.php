@@ -1,51 +1,50 @@
 <?php
-OidcAuthPlugin::step('user_session', function () {
+OidcAuthPlugin::step('user_session', function (): array {
   // read stashed parameters before logging in, as a successful login may start a new session
-  $t_stash = $_SESSION[OidcAuthPlugin::SESSION_STASH] ?? array();
+  $t_stash = $_SESSION[OidcAuthPlugin::SESSION_STASH] ?? [];
 
-  // userInfo: read and remove session variable
-  $userInfo = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? null;
-  if (!$userInfo) {
-    throw new Exception('UserInfo got lost.');
+  // user_info: read and remove session variable
+  $user_info = $_SESSION[OidcAuthPlugin::SESSION_USERINFO] ?? null;
+  if (!$user_info) {
+    throw new Exception('User info got lost.', 500);
   }
   unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
   // check user
-  if (!($userInfo->user ?? null)) {
-    throw new Exception ('Lost user in user info.');
+  if (!($user_info->user ?? null)) {
+    throw new Exception ('Lost user in user info.', 500);
   }
-  $userID = user_get_id_by_name($userInfo->user);
-  if (false === $userID) {
-    throw new Exception(sprintf(plugin_lang('no_such_user'), $userInfo->user));
+  $user_id = user_get_id_by_name($user_info->user);
+  if (false === $user_id) {
+    $message = sprintf(plugin_lang('no_such_user'), $user_info->user);
+    throw new Exception($message, 403);
   }
-  if (!user_is_enabled($userID)) {
-      throw new Exception('Mantis account is disabled.');
+  if (!user_is_enabled($user_id)) {
+    throw new Exception('Mantis account is disabled.', 403);
   }
-  if (!user_is_login_request_allowed($userID)) {
-      throw new Exception('User may not request login.');
+  if (!user_is_login_request_allowed($user_id)) {
+    throw new Exception('User may not request login.', 403);
   }
-  if (user_is_anonymous($userID)) {
-    throw new Exception ('User is anonymous.');
+  if (user_is_anonymous($user_id)) {
+    throw new Exception ('User is anonymous.', 403);
   }
 
   // create session
-  user_increment_login_count($userID);
-  user_reset_failed_login_count_to_zero($userID);
-  user_reset_lost_password_in_progress_count_to_zero($userID);
-  auth_set_cookies($userID, false);
-  auth_set_tokens($userID);
+  user_increment_login_count($user_id);
+  user_reset_failed_login_count_to_zero($user_id);
+  user_reset_lost_password_in_progress_count_to_zero($user_id);
+  auth_set_cookies($user_id, false);
+  auth_set_tokens($user_id);
 
   // where to now?
   if (!empty($t_stash) && isset($t_stash['return'])) {
     $t_redirect = string_sanitize_url(rtrim($t_stash['return'], '/'));
-    if (substr($t_redirect, 0, 1) != '/') {
+    if (!str_starts_with($t_redirect, '/')) {
       $t_redirect = '/' . $t_redirect;
     }
   } else {
     $t_redirect = config_get('path');
   }
-  return array(
-    'redirect' => $t_redirect
-  );
+  return ['redirect' => $t_redirect];
 });
 // .

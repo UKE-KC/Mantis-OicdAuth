@@ -1,7 +1,8 @@
 # IDEA config files
 .idea/
 
-# files downloaded by composer
+# composer
+composer.phar
 vendor/
 
 # .

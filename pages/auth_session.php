@@ -1,8 +1,6 @@
 <?php
-OidcAuthPlugin::step('auth_session', function () {
+OidcAuthPlugin::step('auth_session', function (): array {
   $client = OidcAuthPlugin::newClient();
-  return array(
-    'redirect' => $client->nextUrl
-  );
+  return ['redirect' => $client->nextUrl];
 });
 // .
