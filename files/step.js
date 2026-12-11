@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function handleData(data) {
     if (data.errorPage) {
       const parser = new DOMParser();
-      const newDoc = parser.parseFromString(data.errorHtml, 'text/html');
+      const newDoc = parser.parseFromString(data.errorPage, 'text/html');
       document.replaceChild(
         document.importNode(newDoc.documentElement, true),
         document.documentElement
