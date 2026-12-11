@@ -1,5 +1,5 @@
 <?php
-$s_plugin_OidcAuth_authenticated = 'Benutzer ist authentifiziert …';
+$s_plugin_OidcAuth_authenticated = 'Benutzer ist authentifiziert. Hole Identifikation …';
 $s_plugin_OidcAuth_auth_session = 'Authentifierung wird vorbereitet …';
 $s_plugin_OidcAuth_contact_admin = 'Bitte wenden Sie sich an einen <a href="mailto:%s">Administrator</a>.';
 $s_plugin_OidcAuth_create_acct = 'Konto wird angelegt …';

@@ -1,5 +1,5 @@
 <?php
-$s_plugin_OidcAuth_authenticated = 'User is authenticated …';
+$s_plugin_OidcAuth_authenticated = 'User is authenticated. Getting identification …';
 $s_plugin_OidcAuth_auth_session = 'Creating authentication session …';
 $s_plugin_OidcAuth_contact_admin = 'Please contact an <a href="mailto:%s">administrator</a>.';
 $s_plugin_OidcAuth_create_acct = 'Creating mantis account …';
