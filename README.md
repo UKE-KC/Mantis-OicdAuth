@@ -42,7 +42,7 @@ which is itself a fork of the GoogleOauth plugin.
   automatically create a MantisBT user if missing. Default: *ON*.
 
 **`$g_plugin_OidcAuth_auto_login`**  
-: Skip the login page and immediately initiate OIDC authenticaten when needed.
+: Skip the login page and immediately initiate OIDC authentication when needed.
   Default: *OFF*.
 
 **`$g_plugin_OidcAuth_hide_login_form`**  

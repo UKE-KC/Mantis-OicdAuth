@@ -1,5 +1,10 @@
 <?php
+
+/** Pretend to the mantis core that we were in maintenance mode
+ * @noinspection PhpUnused
+ */
 const MANTIS_MAINTENANCE_MODE = true;
+
 require_once __DIR__ . '/../../core.php';
 require_api('plugin_api.php');
 

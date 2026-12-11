@@ -13,9 +13,10 @@ class AuthClient extends OpenIDConnectClient
 {
   public string $nextUrl;
 
-  // Override the parent method to suppress the redirection
-
-  /** @noinspection PhpMissingParentCallCommonInspection */
+  /** Override the parent method to suppress the redirection
+   * @noinspection PhpMissingParentCallCommonInspection
+   * @noinspection PhpUnused
+   */
   public function redirect(string $url): void
   {
     $this->nextUrl = $url;
