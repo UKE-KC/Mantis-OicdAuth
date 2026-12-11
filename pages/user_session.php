@@ -33,7 +33,7 @@ OidcAuthPlugin::step('user_session', function (): array {
       throw new Exception($message, 403);
     }
     try {
-      $user_create(
+      user_create(
         $username,
         auth_generate_random_password(),  // password shall never be used
         $userinfo->email,

@@ -1,56 +1,39 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
   const status = document.getElementById('status');
   const url = status && status.getAttribute('data-url');
   if (!url) {
     return;
   }
 
-  function parseResponse(response) {
-    return response.text()
-      .then(function (pText) {
-        let text = String(pText);
-        let data = {};
-        try {
-          data = JSON.parse(text);
-        } catch (error) {
-          if (/^\s*<!doctype\b/i.test(text)) {
-            data.errorPage = text;
-            return data;
-          } else {
-            throw new Error(text);
-          }
-        }
-        if (!response.ok || data.error) {
-          let error = new Error(data.error || 'Authentication failed.');
-          error.file = data.file;
-          error.line = data.line;
-          throw error;
-        }
+  async function parseResponse(response) {
+    const text = String(await response.text());
+    let data = {};
+    try {
+      data = JSON.parse(text);
+    } catch (error) {
+      if (/^\s*<!doctype\b/i.test(text)) {
+        data.errorPage = text;
         return data;
-      });
+      } else {
+        throw new Error(text);
+      }
+    }
+    if (!response.ok || data.error) {
+      const error = new Error(data.error || 'Authentication failed.');
+      error.file = data.file;
+      error.line = data.line;
+      throw error;
+    }
+    return data;
   }
 
-  function handleData(data) {
-    if (data.errorPage) {
-      const parser = new DOMParser();
-      const newDoc = parser.parseFromString(data.errorPage, 'text/html');
-      document.replaceChild(
-        document.importNode(newDoc.documentElement, true),
-        document.documentElement
-      );
-      return;
-    }
-    if (data.status) {
-      status.textContent = data.status;
-    }
-    if (data.next) {
-      return step(data.next); // recurse to next
-    }
-    if (data.redirect) {
-      window.location.replace(data.redirect);
-      return;
-    }
-    throw new Error('Unknown response from server.');
+  function renderErrorPage(html) {
+    const parser = new DOMParser();
+    const newDoc = parser.parseFromString(html, 'text/html');
+    document.replaceChild(
+      document.importNode(newDoc.documentElement, true),
+      document.documentElement
+    );
   }
 
   function handleError(error) {
@@ -59,17 +42,44 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('hint').style.display = 'inline';
   }
 
-  // Run one background step; follow 'next' (another step) or 'redirect' (navigate away).
-  function step(url) {
-    return fetch(url, {
-      method: 'GET',
-      credentials: 'same-origin',
-      headers: {
-        'X-Requested-With': 'XMLHttpRequest',
-        'Accept': 'application/json'
+  // Run background steps until an error page, redirect, or error occurs.
+  async function runSteps(initialUrl) {
+    let currentUrl = initialUrl;
+    while (currentUrl) {
+      const response = await fetch(currentUrl, {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'Accept': 'application/json'
+        }
+      });
+      const data = await parseResponse(response);
+
+      if (data.errorPage) {
+        renderErrorPage(data.errorPage);
+        return;
       }
-    }).then(parseResponse)
-      .then(handleData);
+      if (data.status) {
+        // Browser will repaint while waiting for next fetch
+        status.textContent = data.status;
+      }
+      if (data.next) {
+        currentUrl = data.next;
+        continue;
+      }
+      if (data.redirect) {
+        window.location.replace(data.redirect);
+        return;
+      }
+      throw new Error('Unknown response from server.');
+    }
   }
-  step(url).catch(handleError);
+
+  // Go through the chain of steps
+  try {
+    await runSteps(url);
+  } catch (error) {
+    handleError(error);
+  }
 });
