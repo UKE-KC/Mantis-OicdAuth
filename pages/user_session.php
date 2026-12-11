@@ -22,7 +22,7 @@ OidcAuthPlugin::step('user_session', function (): array {
     if (!user_is_enabled($user_id)) {
       throw new Exception ('User has been disabled.', 403);
     }
-    if (!user_is_login_request_allowed($user_id) || !user_is_anonymous($user_id)){
+    if (!user_is_login_request_allowed($user_id) || user_is_anonymous($user_id)){
       throw new Exception ('User may not log in.', 403);
     }
   } else {
