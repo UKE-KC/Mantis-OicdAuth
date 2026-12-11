@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
-  let status = document.getElementById('status');
-  let url = status && status.getAttribute('data-url');
+  const status = document.getElementById('status');
+  const url = status && status.getAttribute('data-url');
   if (!url) {
     return;
   }

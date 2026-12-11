@@ -1,5 +1,5 @@
 // jquery: set document-ready handler
-$(function () {
+document.addEventListener('DOMContentLoaded', function () {
   const next_url = $("meta[name='OidcAuth_next_url']").attr('content');
   const hide_login_form = $("meta[name='OidcAuth_hide_login_form']").attr('content');
   const seperator_text = $("meta[name='OidcAuth_seperator_text']").attr('content');
