@@ -10,27 +10,6 @@ OidcAuthPlugin::step('user_session', function (): array {
   }
   unset($_SESSION[OidcAuthPlugin::SESSION_USERINFO]);
 
-  /*
-  $t_data = $client->introspectToken($client->getAccessToken());
-  if (empty($t_data->active) || empty($t_data->username)) {
-    $message = 'No user token: ' . json_encode($t_data);
-    throw new Exception($message, 401);
-  }
-  if (false === user_get_id_by_name($t_data->username)) {
-    if (!plugin_config_get(OidcAuthPlugin::CONF_AUTO_CREATE_USERS)) {
-      $message = sprintf(plugin_lang('no_such_user'), $t_data->username);
-      throw new Exception($message, 403);
-    }
-    $userinfo = $client->requestUserInfo();
-    $userinfo->user = $userinfo->preferred_username;
-    $t_next = OidcAuthPlugin::PAGE_CREATE_ACCT;
-  } else {
-    $user_info = (object)[];
-    $user_info->user = $t_data->username;
-    $t_next = OidcAuthPlugin::PAGE_USER_SESS;
-  }
-*/
-
   // check user
   $username = $userinfo->preferred_username;
   if (!($username ?? null)) {
@@ -40,20 +19,15 @@ OidcAuthPlugin::step('user_session', function (): array {
   if ($user_id) {
 
     // check existing user
-    if (!user_is_name_valid($userinfo->user)) {
-      throw new Exception('Account creation failed: user name invalid.', 403);
+    if (!user_is_enabled($user_id)) {
+      throw new Exception ('User has been disabled.', 403);
     }
-    if (!user_is_name_unique($userinfo->user)) {
-      throw new Exception('Account creation failed: user name is not unique.', 403);
+    if (!user_is_login_request_allowed($user_id) || !user_is_anonymous($user_id)){
+      throw new Exception ('User may not log in.', 403);
     }
-    if (!$userinfo->email_verified && !email_is_valid($userinfo->email)) {
-      $message = 'Account creation failed: email invalid: ' . $userinfo->email;
-      throw new Exception($message, 403);
-    }
-
   } else {
 
-    // create user in Mantis
+    // create user unless we're not allowed to
     if (!plugin_config_get(OidcAuthPlugin::CONF_AUTO_CREATE_USERS)) {
       $message = sprintf(plugin_lang('no_such_user'), $username);
       throw new Exception($message, 403);
