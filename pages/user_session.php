@@ -42,7 +42,7 @@ OidcAuthPlugin::step('user_session', function (): array {
       $message = 'Account creation failed: email invalid: ' . $userinfo->email;
       throw new Exception($message, 403);
     }
-    user_create(
+    $user_create(
       $username,
       auth_generate_random_password(),  // password shall never be used
       $userinfo->email,
@@ -51,6 +51,7 @@ OidcAuthPlugin::step('user_session', function (): array {
       true,   // enabled
       $userinfo->name ?? '' // real name
     );
+    $user_id = user_get_id_by_name($username);
   }
 
   // create session
