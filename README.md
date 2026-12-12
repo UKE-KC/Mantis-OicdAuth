@@ -17,7 +17,7 @@ which is itself a fork of the GoogleOauth plugin.
    dropping the `Mantis-` prefix.
 2. Run `composer install` in `plugins/OpenID` to install the dependencies.
 3. Install the plugin via the Mantis UI (*Manage → Manage Plugins*)
-   or via the command line by running the script `installPlugin.php`.  
+   or via the command line by running the script `install_plugin.php`.  
    Note that the database needs to be available,
    so this cannot run during a container build.
 

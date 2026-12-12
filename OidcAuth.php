@@ -120,7 +120,7 @@ class OidcAuthPlugin extends MantisPlugin
       <meta name="OidcAuth_login_button_text" content="' .
       plugin_config_get(self::CONF_LOGIN_BUTTON_TEXT) . '" />
       <link rel="stylesheet" href="' . plugin_file('style.css') . '">
-      <script type="text/javascript" src="' . plugin_file('login_page.js') . '"></script>
+      <script type="text/javascript" src="' . plugin_file('loginPage.js') . '"></script>
     ';
   }
 
@@ -179,7 +179,7 @@ class OidcAuthPlugin extends MantisPlugin
         <head>
         <title><?php echo plugin_lang_get('title'); ?></title>
         <link rel="stylesheet" href="<?php echo plugin_file('style.css'); ?>">
-        <script src="<?php echo plugin_file('step.js'); ?>"></script>
+        <script src="<?php echo plugin_file('runSteps.js'); ?>"></script>
       </head>
         <body class="plugin_OidcAuth_step">
           <div>
